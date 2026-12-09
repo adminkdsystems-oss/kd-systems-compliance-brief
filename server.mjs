@@ -45,6 +45,14 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && reqUrl.pathname === '/styles.css') {
     return serveStatic(res, path.join(PUBLIC_DIR, 'styles.css'), 'text/css; charset=utf-8');
   }
+  if (req.method === 'GET' && reqUrl.pathname === '/robots.txt') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('User-agent: *\nAllow: /\nSitemap: https://kd-systems-compliance-brief.onrender.com/sitemap.xml\n');
+  }
+  if (req.method === 'GET' && reqUrl.pathname === '/sitemap.xml') {
+    res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
+    return res.end('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://kd-systems-compliance-brief.onrender.com/</loc></url>\n</urlset>\n');
+  }
   if (req.method === 'GET' && reqUrl.pathname === '/api/config') {
     return sendJson(res, 200, {
       brandName: cfg.brandName,
