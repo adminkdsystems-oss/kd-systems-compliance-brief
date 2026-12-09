@@ -1,0 +1,9 @@
+{
+  "port": 7788,
+  "host": "127.0.0.1",
+  "brandName": "KD Systems",
+  "productName": "Instant Company & Compliance Brief",
+  "priceUsd": 9,
+  "checkoutUrl": "https://buy.stripe.com/00w3cwaZQd2O78F6RR4c801",
+  "demoUnlockCode": "KDSYSTEMS-PRO"
+}

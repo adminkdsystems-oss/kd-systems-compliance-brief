@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KD Systems — Instant Company &amp; Compliance Brief</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-badge">KD</div>
+        <div>
+          <h1 id="brand-title">KD Systems</h1>
+          <p class="subtitle" id="product-subtitle">Instant Company &amp; Compliance Brief</p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <span class="trust-pill">Public Data • GLEIF + SEC EDGAR + USAspending</span>
+      </div>
+    </header>
+
+    <section class="search-panel no-print">
+      <form id="search-form" class="search-form">
+        <input id="query-input" type="text" placeholder="Enter company name or stock ticker (e.g. Apple, AAPL, Lockheed Martin, Pfizer)..." required />
+        <button type="submit" id="search-btn">Run Brief</button>
+      </form>
+      <div class="chips">
+        <span>Try:</span>
+        <button type="button" class="chip" data-q="Apple">Apple</button>
+        <button type="button" class="chip" data-q="Lockheed Martin">Lockheed Martin</button>
+        <button type="button" class="chip" data-q="Microsoft">Microsoft</button>
+        <button type="button" class="chip" data-q="Pfizer">Pfizer</button>
+      </div>
+    </section>
+
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <main id="results-area" class="hidden">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Legal Entity (GLEIF LEI)</div>
+          <div class="kpi-value" id="kpi-lei">—</div>
+          <div class="kpi-sub" id="kpi-lei-sub">Awaiting lookup</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">SEC EDGAR Filings</div>
+          <div class="kpi-value" id="kpi-sec">—</div>
+          <div class="kpi-sub" id="kpi-sec-sub">Awaiting lookup</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Federal Contract Awards</div>
+          <div class="kpi-value" id="kpi-usa">—</div>
+          <div class="kpi-sub" id="kpi-usa-sub">Awaiting lookup</div>
+        </div>
+      </section>
+
+      <section id="paywall-bar" class="paywall-bar no-print">
+        <div>
+          <h2 id="paywall-heading">Unlock Full Report + PDF / CSV Export — $9</h2>
+          <p class="muted">You are viewing the free summary preview. Unlock all LEI records, full SEC filings, and federal contract awards.</p>
+        </div>
+        <div class="paywall-actions">
+          <button type="button" id="checkout-btn" class="btn-primary">Unlock Full Brief — $9</button>
+          <div class="unlock-box">
+            <input id="unlock-input" type="text" placeholder="Have an unlock code?" />
+            <button type="button" id="unlock-btn" class="btn-secondary">Apply</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="export-bar" class="export-bar hidden no-print">
+        <span class="unlocked-badge">Full Report Unlocked</span>
+        <div class="export-actions">
+          <button type="button" id="csv-btn" class="btn-secondary">Download CSV</button>
+          <button type="button" id="pdf-btn" class="btn-primary">Download / Print PDF Brief</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>1. Global Legal Entity &amp; Ownership (GLEIF LEI)</h3>
+        <div id="gleif-body"></div>
+      </section>
+
+      <section class="card">
+        <h3>2. U.S. SEC EDGAR Filings</h3>
+        <div id="sec-body"></div>
+      </section>
+
+      <section class="card">
+        <h3>3. U.S. Federal Contract Awards (USAspending.gov)</h3>
+        <div id="usa-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
